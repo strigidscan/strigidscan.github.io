@@ -1,5 +1,4 @@
-:root{--bg:#f3f6f7;--surface:#ffffff;--ink:#14232a;--muted:#55676f;--line:#d3dde1;--accent:#9a5900;--accent-ink:#ffffff;--eye:#e8b04a}
-@media (prefers-color-scheme:dark){:root{--bg:#0d171c;--surface:#14232a;--ink:#e8eff1;--muted:#8fa3ab;--line:#24373f;--accent:#e8b04a;--accent-ink:#0d171c}}
+:root{color-scheme:dark;--bg:#070d14;--surface:#0f1b26;--ink:#e6f4ff;--muted:#7fa3bd;--line:#1c3345;--accent:#2ee6ff;--accent-ink:#04141c;--eye:#2ee6ff}
 *{box-sizing:border-box}
 html{scroll-padding-top:5rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -23,10 +22,14 @@ h2{font:700 1.6rem ui-serif,Georgia,serif;margin:3rem 0 1rem}
 .btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.5rem;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn:hover{filter:brightness(1.08)}
-.eye{width:100%;max-width:15rem;justify-self:center}
-.pupil{transform-box:fill-box;transform-origin:center;animation:scan 7s ease-in-out infinite}
-@keyframes scan{0%,100%{transform:translateX(-15px)}50%{transform:translateX(15px)}}
-@media (prefers-reduced-motion:reduce){.pupil{animation:none}}
+.eye{width:100%;max-width:15rem;justify-self:center;filter:drop-shadow(0 0 14px var(--eye))}
+.pupil{transform-box:fill-box;transform-origin:center;animation:scan var(--scan-time,7s) ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateX(calc(var(--sweep,15px) * -1))}50%{transform:translateX(var(--sweep,15px))}}
+.focus{transform-box:fill-box;transform-origin:center;animation:focus var(--focus-every,8s) ease-in-out infinite}
+@keyframes focus{0%,55%,100%{transform:scale(1)}65%,80%{transform:scale(.667)}}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(var(--lid-rest,.3));animation:blink var(--blink-every,6s) infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(var(--lid-rest,.3))}95%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.pupil,.focus,.lid{animation:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem}
 .card h3{margin:.6rem 0 .3rem;font-size:1.1rem}
