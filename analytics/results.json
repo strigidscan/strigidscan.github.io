@@ -1,0 +1,30 @@
+ {
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "scanned_at": "2026-12-16T14:04:58+00:00",
+  "results": [
+    {
+      "contract": "0x3f40efb249b737df7a8f41f1f5792a5209bca2b7",
+      "owner": "0x4b2f4765c34945a1b9af29f5ea1f6bea8b1d170a",
+      "name": "VALOR VERDE AZULADO",
+      "symbol": "VERDEAZUL",
+      "baseURI": "ipfs://bafybeidkqufar73qpaphzpo5blefcif2tayvcop77tfcqwuyn24ilnz5yq/{id}",
+      "flags": []
+    },
+    {
+      "contract": "0x5cd61b371b164a21af7f2be10d921c7a00ddf2d8",
+      "owner": "0x4b2f4765c34945a1b9af29f5ea1f6bea8b1d170a",
+      "name": "2AM",
+      "symbol": "PAINT",
+      "baseURI": "ipfs://bafybeigfpkqsnimqqbc5rrj2rbmnfvl36moxvutr7clztdxo7ukbzocsra/{id}",
+      "flags": []
+    },
+    {
+      "contract": "0x95901cc9ecd4603ee3102d9e8bb7c918baf5e74f",
+      "owner": "0x4b2f4765c34945a1b9af29f5ea1f6bea8b1d170a",
+      "name": "CIRUELO45",
+      "symbol": "CIRUELO",
+      "baseURI": "ipfs://bafybeihwutfdqrvgzpgcz3mxofkqxyatqs7ij7zet4atwv6lc3audzkmse/{id}",
+      "flags": []
+    }
+  ]
+}

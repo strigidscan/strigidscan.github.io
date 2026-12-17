@@ -48,3 +48,14 @@ footer{margin-top:4rem;border-top:1px solid var(--line);color:var(--muted);font-
 footer .wrap{padding-top:1.5rem;padding-bottom:2rem}
 footer p{margin:.2rem 0;max-width:46rem}
 @media (max-width:640px){.hero{grid-template-columns:1fr;padding-top:2.5rem}.eye{max-width:9rem;order:-1;justify-self:start}nav a{margin-left:1rem}}
+
+/* Analytics table & flag pills */
+.table-wrap{margin-top:1.5rem;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:.75rem}
+table.results-table{width:100%;border-collapse:collapse;font-size:.92rem}
+table.results-table th,table.results-table td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.results-table th{font:.75rem ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.results-table tr:last-child td{border-bottom:none}
+.mono{font:.85em ui-monospace,Consolas,monospace;word-break:break-all}
+.badge-clean,.badge-flag{display:inline-block;font:.72rem ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px}
+.badge-clean{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.badge-flag{background:color-mix(in srgb,#ff6b6b 16%,transparent);color:#ff8a8a;border:1px solid color-mix(in srgb,#ff6b6b 35%,transparent)}
