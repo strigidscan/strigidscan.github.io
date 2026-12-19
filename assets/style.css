@@ -59,3 +59,4 @@ table.results-table tr:last-child td{border-bottom:none}
 .badge-clean,.badge-flag{display:inline-block;font:.72rem ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px}
 .badge-clean{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
 .badge-flag{background:color-mix(in srgb,#ff6b6b 16%,transparent);color:#ff8a8a;border:1px solid color-mix(in srgb,#ff6b6b 35%,transparent)}
+.note{color:var(--muted);font-size:.9rem;max-width:42rem;margin-top:1rem}
