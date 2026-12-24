@@ -5,6 +5,7 @@
   const scannedEl = document.getElementById("stat-scanned");
   const flaggedEl = document.getElementById("stat-flagged");
   const updatedEl = document.getElementById("stat-updated");
+  const typesEl = document.getElementById("stat-types");
   const containerEl = document.getElementById("results-container");
 
   function formatTimestamp(isoString) {
@@ -38,6 +39,19 @@
     flaggedEl.textContent = String(flaggedCount);
     updatedEl.textContent = formatTimestamp(data.scanned_at);
 
+        let collections = 0;
+    let tokens = 0;
+    let other = 0;
+    results.forEach((i) => {
+      const t = (i.type || "").toLowerCase();
+      if (t.includes("collection")) collections++;
+      else if (/\btoken\b/.test(t)) tokens++;
+      else other++;
+    });
+    typesEl.textContent = other > 0
+      ? `${collections} collections · ${tokens} tokens · ${other} unclassified`
+      : `${collections} collections · ${tokens} tokens`;
+
     if (data.chain) {
       metaEl.textContent = `Latest scan on ${data.chain} (${formatTimestamp(data.scanned_at)}).`;
     }
@@ -56,7 +70,7 @@
 
     const thead = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    ["Name", "Symbol", "Contract", "Owner", "Flags"].forEach((label) => {
+    ["Name", "Symbol", "Type", "Contract", "Owner", "Flags"].forEach((label) => {
       const th = document.createElement("th");
       th.textContent = label;
       headerRow.appendChild(th);
@@ -71,6 +85,7 @@
 
       row.appendChild(createCell(item.name));
       row.appendChild(createCell(item.symbol, "mono"));
+      row.appendChild(createCell(item.type));
       row.appendChild(createCell(item.contract, "mono"));
       row.appendChild(createCell(item.owner, "mono"));
 
@@ -106,7 +121,7 @@
     } catch (err) {
       console.error("Failed to load results.json:", err);
       containerEl.className = "empty";
-      containerEl.textContent = "No scans published yet.";
+      containerEl.textContent = "Could not load scan results.";
     }
   }
 
