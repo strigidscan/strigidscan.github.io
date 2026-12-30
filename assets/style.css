@@ -60,3 +60,17 @@ table.results-table tr:last-child td{border-bottom:none}
 .badge-clean{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
 .badge-flag{background:color-mix(in srgb,#ff6b6b 16%,transparent);color:#ff8a8a;border:1px solid color-mix(in srgb,#ff6b6b 35%,transparent)}
 .note{color:var(--muted);font-size:.9rem;max-width:42rem;margin-top:1rem}
+
+/*Scans page */
+.sr{position:absolute;left:-999px}
+.checker{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.addr-input{flex:1 1 20rem;min-width:0;padding:.7rem .9rem;border-radius:.5rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:.95rem ui-monospace,Consolas,monospace}
+.addr-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+button.btn:disabled{opacity:.6;cursor:wait}
+.report{margin-top:1.5rem}
+.report h2{margin:0 0 1rem}
+.report dl{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.25rem;margin:0}
+.report dt{color:var(--muted);font:.75rem ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding-top:.2rem}
+.report dd{margin:0;word-break:break-all}
+@media (max-width:640px){.report dl{grid-template-columns:1fr}.report dd{margin-bottom:.4rem}}
