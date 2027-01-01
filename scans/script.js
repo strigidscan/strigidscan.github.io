@@ -69,7 +69,7 @@
   }
 
   const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(a);
-  function addRow(dl, label, text, linkAddr) {
+  function addRow(dl, label, text, linkAddr, suffix) {
     const dt = document.createElement("dt"); dt.textContent = label;
     const dd = document.createElement("dd");
     if (linkAddr && isAddr(linkAddr)) {
@@ -78,6 +78,7 @@
       a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = text;
       dd.appendChild(a);
     } else { dd.textContent = text; }
+    if (suffix) dd.appendChild(document.createTextNode(suffix));
     dl.append(dt, dd);
   }
   function render(addr, d) {
@@ -87,7 +88,7 @@
     const dl = document.createElement("dl");
     addRow(dl, "Contract", addr.toLowerCase(), addr);
     addRow(dl, "Type", "Reports itself as: " + d.type);
-    addRow(dl, "Owner", d.ownerAddr ? d.ownerAddr + " (" + d.ownerKind + ")" : "No owner() function found", d.ownerAddr && d.ownerAddr !== ZERO ? d.ownerAddr : null);
+    addRow(dl, "Owner", d.ownerAddr || "No owner() function found", d.ownerAddr && d.ownerAddr !== ZERO ? d.ownerAddr : null, d.ownerAddr ? " - " + d.ownerKind : "");
     let meta = "Not exposed by this contract", flag = "Rule not applicable: no baseURI to check.";
     if (d.baseURI) {
       const ipfs = d.baseURI.startsWith("ipfs://"), ar = d.baseURI.startsWith("ar://");
@@ -97,7 +98,7 @@
         : "Flag: metadata is on an ordinary web address, which its owner can edit freely.";
     }
     addRow(dl, "Metadata", meta + (d.baseURI ? " · " + d.baseURI : ""));
-    addRow(dl, "Proxy", d.impl ? "Minimal proxy. Code lives at " + d.impl : "No minimal-proxy pattern found", d.impl);
+    addRow(dl, "Proxy", d.impl || "No minimal-proxy pattern found", d.impl, d.impl ? " - minimal proxy, the code lives at this address" : "");
     addRow(dl, "Rule result", flag);
     const note = document.createElement("p");
     note.className = "note";
